@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Übung 07 – Exception mit Message + this</title>
+<link rel="stylesheet" href="../assets/css/catppuccin.css">
+</head>
+<body>
+
+<header class="dhbw-header">
+  <div class="dhbw-logo">DHBW · Helft Alina</div>
+  <nav class="dhbw-nav">
+    <a href="../index.html">Startseite</a>
+    <a href="../dashboard.html">Dashboard</a>
+    <a href="../kurse.html">Meine Kurse</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+  <h3>Allgemeines</h3>
+  <ul>
+    <li><a href="../index.html">Übersicht</a></li>
+    <li><a href="../defizite.html">Defizite</a></li>
+    <li><a href="../klausuren/24-04-2026.html">Klausur 24.04.2026</a></li>
+    <li><a href="../klausuren/probe-zoo.html">Probeklausur Zoo</a></li>
+    <li><a href="../klausuren/probe-library.html">Probeklausur Library</a></li>
+    <li><a href="index.html" class="active">Übungen</a></li>
+  </ul>
+</aside>
+
+  <main>
+    <p style="color:var(--overlay1); font-size:0.85rem;">Übung 07 · Defizit D8</p>
+    <h1>Exception mit Message + this</h1>
+
+    <div class="frage-box">
+      <div class="frage-meta">Aufgabe · <span class="points-pill">2 P</span></div>
+      <div class="frage-titel">Implementiere wie beschrieben</div>
+      Wirf in <code>enter(Attendee a)</code> eine <code>NotAllowedException</code>
+        mit <strong>String-Nachricht</strong> und <strong><code>this</code></strong> als zweites Argument.
+        <ul>
+          <li><strong>Falsch:</strong> <code>throw new NotAllowedException(getMessage())</code></li>
+          <li><strong>Richtig:</strong> <code>throw new NotAllowedException("Raum ist voll", this)</code></li>
+        </ul>
+    </div>
+
+    <textarea id="ta" class="code-input">public class Room {
+    public void enter(Attendee a) throws NotAllowedException {
+        // dein Code: wirf eine Exception mit Message und this
+    }
+}</textarea>
+    <p>
+      <button id="btn">Prüfen</button>
+      <button class="secondary" id="reset">Reset</button>
+      <button class="secondary" id="show">Lösung zeigen</button>
+    </p>
+    <div id="fb" class="feedback"></div>
+
+    <div id="loesung" style="display:none; margin-top:1.5rem;">
+      <h3>Soll-Lösung</h3>
+      <pre><code>public void enter(Attendee a) throws NotAllowedException {
+    throw new NotAllowedException("Raum ist voll", this);
+}</code></pre>
+    </div>
+
+    <p style="margin-top:2rem;"><a href="06-static-vs-instance.html">← Vorherige</a> <a href="index.html">Übersicht</a> <a href="08-super-enter.html">Nächste →</a></p>
+  </main>
+
+  <aside class="test-nav">
+    <h3>Übungen</h3>
+    <ul>
+      <li><a href="01-else-block.html">01 · else-Block & isFree mit size()</a></li><li><a href="02-comparable.html">02 · Comparable korrekt implementieren</a></li><li><a href="03-instanceof.html">03 · instanceof & Casting</a></li><li><a href="04-null-check.html">04 · null-Check für Objektreferenzen</a></li><li><a href="05-konstruktor-this.html">05 · Konstruktor-Verkettung mit this(...)</a></li><li><a href="06-static-vs-instance.html">06 · static vs. Instanz</a></li><li><a href="07-exception-message.html" class="active">07 · Exception mit Message + this</a></li><li><a href="08-super-enter.html">08 · super.enter() in Subklassen</a></li>
+    </ul>
+  </aside>
+</div>
+
+<script src="../assets/js/check.js"></script>
+<script>
+const CHECKS = [
+  { label: "throw new NotAllowedException", regex: /throw\s+new\s+NotAllowedException/, points: 0.75 },
+  { label: "Mit String-Nachricht in Anf\u00fchrungszeichen", regex: /new\s+NotAllowedException\s*\(\s*\"[^\"]+\"/, points: 0.5 },
+  { label: "Zweites Argument: this", regex: /new\s+NotAllowedException\s*\([^)]*\"[^\"]+\"\s*,\s*this/, points: 0.75 }
+];
+
+document.getElementById('btn').addEventListener('click', () => {
+  const ta = document.getElementById('ta');
+  const fb = document.getElementById('fb');
+  const code = ta.value;
+  const norm = code.replace(/\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').trim();
+  let earned = 0, total = 0, html = '';
+  for (const c of CHECKS) {
+    total += c.points;
+    const ok = c.regex.test(norm);
+    if (ok) earned += c.points;
+    html += (ok ? '✅' : '❌') + '  ' + c.label + ' <span class="points-pill">' + c.points + '</span>\n';
+  }
+  const pct = total ? earned / total : 0;
+  fb.className = 'feedback ' + (pct >= 0.9 ? 'ok' : pct >= 0.5 ? 'warn' : 'fail');
+  fb.innerHTML = '<div><strong>Punkte: ' + earned.toFixed(2) + ' / ' + total.toFixed(2) + '</strong></div>\n' + html;
+});
+document.getElementById('reset').addEventListener('click', () => {
+  const ta = document.getElementById('ta');
+  ta.value = ta.defaultValue;
+  document.getElementById('fb').textContent = '';
+  document.getElementById('fb').className = 'feedback';
+});
+document.getElementById('show').addEventListener('click', () => {
+  const l = document.getElementById('loesung');
+  l.style.display = (l.style.display === 'none' ? 'block' : 'none');
+});
+</script>
+
+<footer>Helft Alina · Catppuccin Mocha</footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defizit-Analyse – Helft Alina</title>
+<link rel="stylesheet" href="assets/css/catppuccin.css">
+</head>
+<body>
+
+<header class="dhbw-header">
+  <div class="dhbw-logo">DHBW · Helft Alina</div>
+  <nav class="dhbw-nav">
+    <a href="index.html">Startseite</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="kurse.html">Meine Kurse</a>
+  </nav>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h3>Allgemeines</h3>
+    <ul>
+      <li><a href="index.html">Übersicht</a></li>
+      <li><a href="defizite.html" class="active">Defizite</a></li>
+      <li><a href="klausuren/24-04-2026.html">Klausur 24.04.2026</a></li>
+      <li><a href="klausuren/probe-zoo.html">Probeklausur Zoo</a></li>
+      <li><a href="klausuren/probe-library.html">Probeklausur Library</a></li>
+      <li><a href="aufgaben/index.html">Übungen</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Defizit-Analyse</h1>
+    <p>Aus der Klausureinsicht vom 04.05.2026 (Steffen Merk). Reihenfolge nach Häufigkeit/Punkteverlust.</p>
+
+    <h2>Punktestand Klausur 24.04.2026</h2>
+    <table>
+      <thead>
+        <tr><th>Klasse</th><th>Punkte</th><th>Hauptkritik</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Information</td><td>2,5 / 2,75</td><td>else mit return false fehlte</td></tr>
+        <tr><td>Ticket</td><td>voll</td><td>–</td></tr>
+        <tr><td>Professional</td><td>Abzug 1,25</td><td>kein <code>new Ticket(...)</code> erzeugt; Konstruktor falsch</td></tr>
+        <tr><td>Student</td><td>3 / 3</td><td>–</td></tr>
+        <tr><td>Room (abstract)</td><td>5 / 10,75</td><td>Liste &lt; int, kein else, Comparable fehlt</td></tr>
+        <tr><td>LectureHall</td><td>2,25 / 6,75</td><td>kein null-Check, instanceof fehlt, super.enter fehlt</td></tr>
+        <tr><td>BlockedRoom</td><td>~1 / 2,5</td><td><code>Room.isFree(false)</code> ist Unsinn</td></tr>
+        <tr><td>MeetingRoom</td><td>~2,75</td><td><code>name == "ALLACCESS"</code> ungültig</td></tr>
+        <tr><td>ConferenceCenter</td><td>0</td><td>Konstruktor-Überladung nicht verstanden</td></tr>
+        <tr><td>ExamTask</td><td>1,5</td><td>add statt enter, kein try/catch</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Top-10 Defizite</h2>
+
+    <div class="deficit-card">
+      <span class="tag">D1</span><strong>Liste vs. Größe</strong><br>
+      Du hast <code>if (attendees &lt; maxAttendees)</code> geschrieben – das vergleicht ein <em>Listenobjekt</em> mit einer <em>Zahl</em>.
+      Richtig: <code>if (attendees.size() &lt; maxAttendees)</code>. Übung: <a href="aufgaben/01-else-block.html">01-else-block</a>.
+    </div>
+
+    <div class="deficit-card">
+      <span class="tag">D2</span><strong>else-Block fehlt</strong><br>
+      In fast jeder Methode: nur der true-Pfad, kein <code>else { return false; }</code>.
+    </div>
+
+    <div class="deficit-card">
+      <span class="tag">D3</span><strong>Comparable nicht implementiert</strong><br>
+      <code>compareTo</code> muss 1 / -1 / 0 zurückgeben – du hattest <code>sort.attendees</code>, was es nicht gibt.
+      Übung: <a href="aufgaben/02-comparable.html">02-comparable</a>.
+    </div>
+
+    <div class="deficit-card">
+      <span class="tag">D4</span><strong>instanceof statt Attributzugriff</strong><br>
+      Du hast <code>attendee.Professional</code> geschrieben – Professional ist eine <em>Klasse</em>, kein Attribut von Attendee.
+      Richtig: <code>attendee instanceof Professional</code>. Übung: <a href="aufgaben/03-instanceof.html">03-instanceof</a>.
+    </div>
+
+    <div class="deficit-card">
+      <span class="tag">D5</span><strong>null-Check fehlt</strong><br>
+      Komplexe Datentypen sind per Default <code>null</code>. <code>isSpeakerPresent()</code> prüft mit <code>if (speaker == null) return false;</code>.
+      Übung: <a href="aufgaben/04-null-check.html">04-null-check</a>.
+    </div>
+
+    <div class="deficit-card">
+      <span class="tag">D6</span><strong>Konstruktor-Verkettung mit <code>this(...)</code></strong><br>
+      Bei überladenem Konstruktor ruft der Default-Konstruktor den Voll-Konstruktor auf:
+      <code>this(name, 4);</code>. Du hast Parameter doppelt erfunden (<code>numberOfFloors</code>).
+      Übung: <a href="aufgaben/05-konstruktor-this.html">05-konstruktor-this</a>.
+    </div>
+
+    <div class="deficit-card">
+      <span class="tag">D7</span><strong>static vs. Instanz</strong><br>
+      <code>Room.attendees.add(...)</code> ist falsch (statisch). Auf Instanzfeldern: <code>this.attendees.add(...)</code>
+      bzw. innerhalb der Klasse einfach <code>attendees.add(...)</code>.
+      Übung: <a href="aufgaben/06-static-vs-instance.html">06-static-vs-instance</a>.
+    </div>
+
+    <div class="deficit-card">
+      <span class="tag">D8</span><strong>Exception ohne Nachricht</strong><br>
+      <code>throw new NotAllowedException(getMessage())</code> – die Methode existiert nicht.
+      Richtig: <code>throw new NotAllowedException("Raum ist voll", this);</code>.
+      Übung: <a href="aufgaben/07-exception-message.html">07-exception-message</a>.
+    </div>
+
+    <div class="deficit-card">
+      <span class="tag">D9</span><strong>super.enter(...) vergessen</strong><br>
+      In Subklassen wird die Logik des Oberraums gebraucht: <code>super.enter(attendee);</code>.
+      Übung: <a href="aufgaben/08-super-enter.html">08-super-enter</a>.
+    </div>
+
+    <div class="deficit-card">
+      <span class="tag">D10</span><strong>String-Vergleich mit ==</strong><br>
+      <code>name == "ALLACCESS"</code> vergleicht Referenzen.
+      Richtig: <code>"ALLACCESS".equals(name)</code> (null-sicher).
+    </div>
+
+    <h2>Diagnose Steffen Merk (wörtlich)</h2>
+    <blockquote style="border-left:4px solid var(--mauve); padding:0.5rem 1rem; color:var(--subtext1);">
+      „Das sieht für mich halt so aus, als würde man auswendig lernen."<br>
+      „Dieses Verständnis von Objekten und statischen Attributen / statischen Methoden, das ist halt schon ein Problem."
+    </blockquote>
+  </main>
+
+  <aside class="test-nav">
+    <h3>Klausurmaterialien</h3>
+    <h3>Aufgabe 1</h3>
+    <div class="task-grid">
+      <a href="klausuren/24-04-2026.html#a1">1</a>
+      <a href="klausuren/24-04-2026.html#a2">2</a>
+      <a href="klausuren/24-04-2026.html#a3">3</a>
+      <a href="klausuren/24-04-2026.html#a4">4</a>
+      <a href="klausuren/24-04-2026.html#a5">5</a>
+      <a href="klausuren/24-04-2026.html#a6">6</a>
+      <a href="klausuren/24-04-2026.html#a7">7</a>
+      <a href="klausuren/24-04-2026.html#a8">8</a>
+      <a href="klausuren/24-04-2026.html#a9">9</a>
+      <a href="klausuren/24-04-2026.html#a10">10</a>
+    </div>
+  </aside>
+
+</div>
+<footer>Helft Alina · Catppuccin Mocha</footer>
+</body>
+</html>

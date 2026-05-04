@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helft Alina – Java OOP Übungsplattform</title>
+<link rel="stylesheet" href="assets/css/catppuccin.css">
+</head>
+<body>
+
+<header class="dhbw-header">
+  <div class="dhbw-logo">DHBW · Helft Alina</div>
+  <nav class="dhbw-nav">
+    <a href="index.html" class="active">Startseite</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="kurse.html">Meine Kurse</a>
+  </nav>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h3>Allgemeines</h3>
+    <ul>
+      <li><a href="index.html" class="active">Übersicht</a></li>
+      <li><a href="defizite.html">Defizite</a></li>
+      <li><a href="klausuren/24-04-2026.html">Klausur 24.04.2026</a></li>
+      <li><a href="klausuren/probe-zoo.html">Probeklausur Zoo</a></li>
+      <li><a href="klausuren/probe-library.html">Probeklausur Library</a></li>
+      <li><a href="aufgaben/index.html">Übungen</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Helft Alina – Klausurvorbereitung Java OOP</h1>
+    <p>
+      Diese Plattform ist auf <strong>Alinas konkrete Defizite</strong> aus der Klausureinsicht
+      vom 04.05.2026 zugeschnitten. Alle Übungen sind im Stil der DHBW-Klausur vom <em>24.04.2026</em>.
+      Schreibe Code direkt im Browser, klicke <em>Prüfen</em> – ein Checker bewertet wie der Dozent:
+      mit klaren Punkten und Hinweis, was fehlt.
+    </p>
+
+    <h2>Dein Trainingsplan</h2>
+
+    <div class="frage-box">
+      <div class="frage-meta">Schritt 1 · Defizite verstehen</div>
+      <div class="frage-titel">Was ging in der Klausur schief?</div>
+      <p>Lies kurz die <a href="defizite.html">Defizit-Analyse</a>. Dort steht <em>warum</em> Punkte abgezogen wurden – nicht nur was falsch war.</p>
+    </div>
+
+    <div class="frage-box">
+      <div class="frage-meta">Schritt 2 · Die Original-Klausur</div>
+      <div class="frage-titel">Klausur 24.04.2026 nochmal lösen</div>
+      <p>Die <a href="klausuren/24-04-2026.html">rekonstruierte Klausur</a> mit allen 10 Aufgaben. Jede Aufgabe hat einen Live-Checker.</p>
+      <div class="task-grid">
+        <a href="klausuren/24-04-2026.html#a1">1</a>
+        <a href="klausuren/24-04-2026.html#a2">2</a>
+        <a href="klausuren/24-04-2026.html#a3">3</a>
+        <a href="klausuren/24-04-2026.html#a4">4</a>
+        <a href="klausuren/24-04-2026.html#a5">5</a>
+        <a href="klausuren/24-04-2026.html#a6">6</a>
+        <a href="klausuren/24-04-2026.html#a7">7</a>
+        <a href="klausuren/24-04-2026.html#a8">8</a>
+        <a href="klausuren/24-04-2026.html#a9">9</a>
+        <a href="klausuren/24-04-2026.html#a10">10</a>
+      </div>
+    </div>
+
+    <div class="frage-box">
+      <div class="frage-meta">Schritt 3 · Gezielte Übungen</div>
+      <div class="frage-titel">Defizit-Drills</div>
+      <p>Kurze Aufgaben für jeden Schwachpunkt. Nicht überspringen – das sind die Bausteine.</p>
+      <ul>
+        <li><a href="aufgaben/01-else-block.html">else-Block & isFree mit size()</a></li>
+        <li><a href="aufgaben/02-comparable.html">Comparable korrekt implementieren</a></li>
+        <li><a href="aufgaben/03-instanceof.html">instanceof &amp; Casting</a></li>
+        <li><a href="aufgaben/04-null-check.html">null-Check für Objektreferenzen</a></li>
+        <li><a href="aufgaben/05-konstruktor-this.html">Konstruktor-Verkettung mit this(...)</a></li>
+        <li><a href="aufgaben/06-static-vs-instance.html">static vs. Instanz</a></li>
+        <li><a href="aufgaben/07-exception-message.html">Exception mit Message + this</a></li>
+        <li><a href="aufgaben/08-super-enter.html">super.enter() in Subklassen</a></li>
+      </ul>
+    </div>
+
+    <div class="frage-box">
+      <div class="frage-meta">Schritt 4 · Ernstfall</div>
+      <div class="frage-titel">Probeklausuren</div>
+      <p>Andere Domäne, gleiche Struktur. Wenn du diese löst, hast du das Konzept verstanden.</p>
+      <ul>
+        <li><a href="klausuren/probe-zoo.html">Probeklausur „Zoo"</a> – Tier/Käfig/Zoo</li>
+        <li><a href="klausuren/probe-library.html">Probeklausur „Library"</a> – Buch/Regal/Bibliothek</li>
+      </ul>
+    </div>
+
+    <h2>Steffens Kernsatz</h2>
+    <blockquote style="border-left:4px solid var(--mauve); padding:0.5rem 1rem; color:var(--subtext1); font-style:italic;">
+      „Wirklich zu checken, okay, es hat einen Grund, warum es einen Konstruktor gibt. Nicht auswendig lernen."
+    </blockquote>
+
+  </main>
+
+  <aside class="test-nav">
+    <h3>Klausurmaterialien</h3>
+    <p style="font-size:0.85rem; color:var(--subtext0);">Alles in einem Dokument – druckbar.</p>
+    <h3 style="margin-top:1.5rem;">Aufgabe 1 · Originalklausur</h3>
+    <div class="task-grid">
+      <a href="klausuren/24-04-2026.html#a1">1</a>
+      <a href="klausuren/24-04-2026.html#a2">2</a>
+      <a href="klausuren/24-04-2026.html#a3">3</a>
+      <a href="klausuren/24-04-2026.html#a4">4</a>
+      <a href="klausuren/24-04-2026.html#a5">5</a>
+      <a href="klausuren/24-04-2026.html#a6">6</a>
+      <a href="klausuren/24-04-2026.html#a7">7</a>
+      <a href="klausuren/24-04-2026.html#a8">8</a>
+      <a href="klausuren/24-04-2026.html#a9">9</a>
+      <a href="klausuren/24-04-2026.html#a10">10</a>
+    </div>
+    <p style="margin-top:1rem;"><a href="klausuren/24-04-2026.html">Seiten einzeln anzeigen</a></p>
+    <p><a href="defizite.html">Defizit-Übersicht</a></p>
+  </aside>
+
+</div>
+
+<footer>
+  Helft Alina · Catppuccin Mocha · Erstellt aus Klausureinsicht 04.05.2026
+</footer>
+</body>
+</html>

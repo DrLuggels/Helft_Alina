@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Übung 01 – else-Block & isFree mit size()</title>
+<link rel="stylesheet" href="../assets/css/catppuccin.css">
+</head>
+<body>
+
+<header class="dhbw-header">
+  <div class="dhbw-logo">DHBW · Helft Alina</div>
+  <nav class="dhbw-nav">
+    <a href="../index.html">Startseite</a>
+    <a href="../dashboard.html">Dashboard</a>
+    <a href="../kurse.html">Meine Kurse</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+  <h3>Allgemeines</h3>
+  <ul>
+    <li><a href="../index.html">Übersicht</a></li>
+    <li><a href="../defizite.html">Defizite</a></li>
+    <li><a href="../klausuren/24-04-2026.html">Klausur 24.04.2026</a></li>
+    <li><a href="../klausuren/probe-zoo.html">Probeklausur Zoo</a></li>
+    <li><a href="../klausuren/probe-library.html">Probeklausur Library</a></li>
+    <li><a href="index.html" class="active">Übungen</a></li>
+  </ul>
+</aside>
+
+  <main>
+    <p style="color:var(--overlay1); font-size:0.85rem;">Übung 01 · Defizit D1+D2</p>
+    <h1>else-Block & isFree mit size()</h1>
+
+    <div class="frage-box">
+      <div class="frage-meta">Aufgabe · <span class="points-pill">3 P</span></div>
+      <div class="frage-titel">Implementiere wie beschrieben</div>
+      Implementiere die Methode <code>boolean isFree()</code> in einer Klasse <code>Room</code>.
+        <ul>
+          <li><code>private ArrayList&lt;String&gt; attendees</code> ist gegeben.</li>
+          <li><code>private int maxAttendees</code> ist gegeben.</li>
+          <li><strong>Vergleiche die <em>Größe</em> der Liste, nicht die Liste selbst.</strong></li>
+          <li>Schreibe explizit <code>else { return false; }</code>.</li>
+        </ul>
+    </div>
+
+    <textarea id="ta" class="code-input">import java.util.ArrayList;
+
+public class Room {
+    private ArrayList&lt;String&gt; attendees = new ArrayList&lt;&gt;();
+    private int maxAttendees = 10;
+
+    public boolean isFree() {
+        // dein Code
+    }
+}</textarea>
+    <p>
+      <button id="btn">Prüfen</button>
+      <button class="secondary" id="reset">Reset</button>
+      <button class="secondary" id="show">Lösung zeigen</button>
+    </p>
+    <div id="fb" class="feedback"></div>
+
+    <div id="loesung" style="display:none; margin-top:1.5rem;">
+      <h3>Soll-Lösung</h3>
+      <pre><code>public boolean isFree() {
+    if (attendees.size() &lt; maxAttendees) {
+        return true;
+    } else {
+        return false;
+    }
+}</code></pre>
+    </div>
+
+    <p style="margin-top:2rem;"><a href="index.html">Übersicht</a> <a href="02-comparable.html">Nächste →</a></p>
+  </main>
+
+  <aside class="test-nav">
+    <h3>Übungen</h3>
+    <ul>
+      <li><a href="01-else-block.html" class="active">01 · else-Block & isFree mit size()</a></li><li><a href="02-comparable.html">02 · Comparable korrekt implementieren</a></li><li><a href="03-instanceof.html">03 · instanceof & Casting</a></li><li><a href="04-null-check.html">04 · null-Check für Objektreferenzen</a></li><li><a href="05-konstruktor-this.html">05 · Konstruktor-Verkettung mit this(...)</a></li><li><a href="06-static-vs-instance.html">06 · static vs. Instanz</a></li><li><a href="07-exception-message.html">07 · Exception mit Message + this</a></li><li><a href="08-super-enter.html">08 · super.enter() in Subklassen</a></li>
+    </ul>
+  </aside>
+</div>
+
+<script src="../assets/js/check.js"></script>
+<script>
+const CHECKS = [
+  { label: "attendees.size() statt attendees", regex: /attendees\.size\s*\(\s*\)/, points: 1 },
+  { label: "Vergleich mit maxAttendees", regex: /<\s*maxAttendees|maxAttendees\s*>/, points: 0.5 },
+  { label: "if-Block mit return true", regex: /if\s*\([^)]*\)\s*\{?\s*return\s+true/, points: 0.75 },
+  { label: "else-Block mit return false", regex: /else\s*\{?\s*return\s+false/, points: 0.75 }
+];
+
+document.getElementById('btn').addEventListener('click', () => {
+  const ta = document.getElementById('ta');
+  const fb = document.getElementById('fb');
+  const code = ta.value;
+  const norm = code.replace(/\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').trim();
+  let earned = 0, total = 0, html = '';
+  for (const c of CHECKS) {
+    total += c.points;
+    const ok = c.regex.test(norm);
+    if (ok) earned += c.points;
+    html += (ok ? '✅' : '❌') + '  ' + c.label + ' <span class="points-pill">' + c.points + '</span>\n';
+  }
+  const pct = total ? earned / total : 0;
+  fb.className = 'feedback ' + (pct >= 0.9 ? 'ok' : pct >= 0.5 ? 'warn' : 'fail');
+  fb.innerHTML = '<div><strong>Punkte: ' + earned.toFixed(2) + ' / ' + total.toFixed(2) + '</strong></div>\n' + html;
+});
+document.getElementById('reset').addEventListener('click', () => {
+  const ta = document.getElementById('ta');
+  ta.value = ta.defaultValue;
+  document.getElementById('fb').textContent = '';
+  document.getElementById('fb').className = 'feedback';
+});
+document.getElementById('show').addEventListener('click', () => {
+  const l = document.getElementById('loesung');
+  l.style.display = (l.style.display === 'none' ? 'block' : 'none');
+});
+</script>
+
+<footer>Helft Alina · Catppuccin Mocha</footer>
+</body>
+</html>

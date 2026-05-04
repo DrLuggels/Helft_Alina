@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klausur 24.04.2026 (rekonstruiert)</title>
+<link rel="stylesheet" href="../assets/css/catppuccin.css">
+</head>
+<body>
+
+<header class="dhbw-header">
+  <div class="dhbw-logo">DHBW · Helft Alina</div>
+  <nav class="dhbw-nav">
+    <a href="../index.html">Startseite</a>
+    <a href="../dashboard.html">Dashboard</a>
+    <a href="../kurse.html">Meine Kurse</a>
+  </nav>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h3>Allgemeines</h3>
+    <ul>
+      <li><a href="../index.html">Übersicht</a></li>
+      <li><a href="../defizite.html">Defizite</a></li>
+      <li><a href="24-04-2026.html" class="active">Klausur 24.04.2026</a></li>
+      <li><a href="probe-zoo.html">Probeklausur Zoo</a></li>
+      <li><a href="probe-library.html">Probeklausur Library</a></li>
+      <li><a href="../aufgaben/index.html">Übungen</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Klausur 24.04.2026 – Java OOP</h1>
+    <p style="color:var(--subtext0); font-size:0.9rem;">Rekonstruiert aus Klausureinsicht 04.05.2026 (Steffen Merk × Alina Wagner). Aufgabe 1 mit 10 Teilaufgaben, Gesamt ca. 50 Punkte.</p>
+
+    <div class="frage-box">
+      <div class="frage-meta">Aufgabenstellung · Domäne</div>
+      <div class="frage-titel">Konferenzzentrum mit Räumen und Teilnehmern</div>
+      <p>Modelliere ein Konferenzzentrum mit folgenden Konzepten:</p>
+      <ul>
+        <li><strong>Information</strong> – speichert Stockwerk und Raum, prüft ob Information vollständig ist.</li>
+        <li><strong>Ticket</strong> – mit <code>name</code> und <code>isVip</code>.</li>
+        <li><strong>Attendee</strong> (Interface) – Methode <code>getTicket()</code>.</li>
+        <li><strong>Professional</strong> – implementiert Attendee. Erhält im Konstruktor nur den Namen, erzeugt selbst ein <em>ALLACCESS</em>-Ticket.</li>
+        <li><strong>Student</strong> – implementiert Attendee. Konstruktor erhält Name + Ticket.</li>
+        <li><strong>Room</strong> (abstract) – Floor, max. Teilnehmer, Liste von Attendees, statische Liste aller Räume. <code>isFree()</code>, <code>enter(Attendee)</code>, <code>compareTo(Room)</code>.</li>
+        <li><strong>LectureHall</strong> – hat Speaker (Professional), MAX 20 Teilnehmer, <code>isSpeakerPresent()</code>.</li>
+        <li><strong>MeetingRoom</strong> – hat ein Subject. Eintritt nur mit VIP-Ticket oder ALLACCESS.</li>
+        <li><strong>BlockedRoom</strong> – immer blockiert.</li>
+        <li><strong>ConferenceCenter</strong> – Name, Liste von Räumen. Überladene Konstruktoren. Floors 2/4/6 sind Vorlesungsräume, sonst Meetingräume.</li>
+        <li><strong>ExamTask</strong> – main-Methode: erzeugt Center, Studenten, Professional und ruft enter auf.</li>
+      </ul>
+      <p style="color:var(--peach);">Tipp: Lies jede Aufgabe Zeile für Zeile. Ja, jede.</p>
+    </div>
+
+    <!-- Aufgabe 1 -->
+    <h2 id="a1" class="section-title">Aufgabe 1.1 – Information <span class="points-pill">2,75 P</span></h2>
+    <div class="frage-box">
+      <p>Implementiere die Klasse <code>Information</code> mit:</p>
+      <ul>
+        <li>Attributen <code>String stockwerk</code>, <code>String raum</code>.</li>
+        <li>Konstruktor mit beiden Parametern.</li>
+        <li>Methode <code>boolean isComplete()</code>: gibt <code>true</code> zurück wenn beide Attribute nicht null sind, sonst <code>false</code>.</li>
+      </ul>
+      <p style="color:var(--peach); font-size:0.85rem;">Stolperfalle: <em>else mit return false</em> nicht vergessen.</p>
+    </div>
+    <textarea id="ta1" class="code-input">public class Information {
+
+    // dein Code hier
+
+}</textarea>
+    <p>
+      <button id="btn1">Prüfen</button>
+      <button class="secondary" id="reset1">Reset</button>
+    </p>
+    <div id="fb1" class="feedback"></div>
+
+    <!-- Aufgabe 2 -->
+    <h2 id="a2">Aufgabe 1.2 – Ticket <span class="points-pill">2 P</span></h2>
+    <div class="frage-box">
+      <p>Klasse <code>Ticket</code> mit <code>String name</code>, <code>boolean isVip</code>, Konstruktor mit beiden Parametern und Getter <code>getName()</code> + <code>isVip()</code>.</p>
+    </div>
+    <textarea id="ta2" class="code-input">public class Ticket {
+
+    // dein Code hier
+
+}</textarea>
+    <p><button id="btn2">Prüfen</button> <button class="secondary" id="reset2">Reset</button></p>
+    <div id="fb2" class="feedback"></div>
+
+    <!-- Aufgabe 3 -->
+    <h2 id="a3">Aufgabe 1.3 – Professional <span class="points-pill">3 P</span></h2>
+    <div class="frage-box">
+      <p><code>Professional implements Attendee</code>:</p>
+      <ul>
+        <li><code>String name</code> (final)</li>
+        <li><code>Ticket ticket</code> (final, im Konstruktor erzeugt)</li>
+        <li>Konstruktor mit <strong>nur</strong> <code>String name</code>. Der Konstruktor erzeugt das Ticket selbst:
+          <code>new Ticket("ALLACCESS", true)</code>.</li>
+        <li>Getter <code>getTicket()</code>.</li>
+      </ul>
+      <p style="color:var(--peach); font-size:0.85rem;">Stolperfalle Klausur: kein zweiter Parameter, das Ticket muss intern erzeugt werden.</p>
+    </div>
+    <textarea id="ta3" class="code-input">public class Professional implements Attendee {
+
+    // dein Code hier
+
+}</textarea>
+    <p><button id="btn3">Prüfen</button> <button class="secondary" id="reset3">Reset</button></p>
+    <div id="fb3" class="feedback"></div>
+
+    <!-- Aufgabe 4 -->
+    <h2 id="a4">Aufgabe 1.4 – Student <span class="points-pill">3 P</span></h2>
+    <div class="frage-box">
+      <p><code>Student implements Attendee</code> mit <code>String name</code>, <code>Ticket ticket</code>, Konstruktor mit beiden Parametern und Getter <code>getTicket()</code>.</p>
+    </div>
+    <textarea id="ta4" class="code-input">public class Student implements Attendee {
+
+    // dein Code hier
+
+}</textarea>
+    <p><button id="btn4">Prüfen</button> <button class="secondary" id="reset4">Reset</button></p>
+    <div id="fb4" class="feedback"></div>
+
+    <!-- Aufgabe 5 -->
+    <h2 id="a5">Aufgabe 1.5 – Room (abstract) <span class="points-pill">10,75 P</span></h2>
+    <div class="frage-box">
+      <p>Abstrakte Klasse <code>Room implements Comparable&lt;Room&gt;</code> mit:</p>
+      <ul>
+        <li>statisches Feld <code>private static final ArrayList&lt;Room&gt; ROOMS = new ArrayList&lt;&gt;();</code></li>
+        <li><code>final int floor</code>, <code>final int maxAttendees</code></li>
+        <li><code>protected ArrayList&lt;Attendee&gt; attendees</code> (im Konstruktor initialisiert <strong>und</strong> in ROOMS eingetragen)</li>
+        <li>Konstruktor: <code>Room(int floor, int maxAttendees)</code></li>
+        <li><code>protected boolean isFree()</code>: <code>return attendees.size() &lt; maxAttendees;</code> (oder if/else mit return false)</li>
+        <li><code>public void enter(Attendee a) throws NotAllowedException</code>: bei isFree → add, sonst <code>throw new NotAllowedException("Raum ist voll", this)</code></li>
+        <li><code>public int compareTo(Room other)</code>: vergleicht <code>attendees.size()</code>, gibt -1 / 1 / 0 zurück</li>
+      </ul>
+      <p style="color:var(--peach); font-size:0.85rem;">Stolperfallen: <code>attendees.size()</code> nicht vergessen, kein <code>Room.attendees.add(...)</code> sondern <code>this.attendees.add(...)</code>.</p>
+    </div>
+    <textarea id="ta5" class="code-input">import java.util.ArrayList;
+
+public abstract class Room implements Comparable&lt;Room&gt; {
+
+    // dein Code hier
+
+}</textarea>
+    <p><button id="btn5">Prüfen</button> <button class="secondary" id="reset5">Reset</button></p>
+    <div id="fb5" class="feedback"></div>
+
+    <!-- Aufgabe 6 -->
+    <h2 id="a6">Aufgabe 1.6 – LectureHall <span class="points-pill">6,75 P</span></h2>
+    <div class="frage-box">
+      <p><code>LectureHall extends Room</code>:</p>
+      <ul>
+        <li>Konstante <code>private static final int MAX_20 = 20;</code></li>
+        <li><code>private Professional speaker</code></li>
+        <li>Konstruktor <code>LectureHall(int floor)</code> ruft <code>super(floor, MAX_20)</code> auf.</li>
+        <li><code>private boolean isSpeakerPresent()</code>: prüft mit null-Check, gibt true/false zurück.</li>
+        <li><code>@Override public void enter(Attendee a) throws NotAllowedException</code>:<br>
+          Wenn <em>Speaker schon da</em> UND <em>a ist ein Professional</em>, dann Exception werfen.<br>
+          Sonst: wenn a instanceof Professional → speaker setzen.<br>
+          Schließlich <code>super.enter(a);</code>.</li>
+      </ul>
+    </div>
+    <textarea id="ta6" class="code-input">public class LectureHall extends Room {
+
+    // dein Code hier
+
+}</textarea>
+    <p><button id="btn6">Prüfen</button> <button class="secondary" id="reset6">Reset</button></p>
+    <div id="fb6" class="feedback"></div>
+
+    <!-- Aufgabe 7 -->
+    <h2 id="a7">Aufgabe 1.7 – BlockedRoom <span class="points-pill">2,5 P</span></h2>
+    <div class="frage-box">
+      <p><code>BlockedRoom extends Room</code>:</p>
+      <ul>
+        <li>Konstruktor <code>BlockedRoom(int floor)</code>: <code>super(floor, 0)</code>.</li>
+        <li><code>@Override public void enter(Attendee a) throws NotAllowedException</code>: wirft <strong>immer</strong>
+          <code>throw new NotAllowedException("Raum ist blockiert", this);</code></li>
+      </ul>
+    </div>
+    <textarea id="ta7" class="code-input">public class BlockedRoom extends Room {
+
+    // dein Code hier
+
+}</textarea>
+    <p><button id="btn7">Prüfen</button> <button class="secondary" id="reset7">Reset</button></p>
+    <div id="fb7" class="feedback"></div>
+
+    <!-- Aufgabe 8 -->
+    <h2 id="a8">Aufgabe 1.8 – MeetingRoom <span class="points-pill">5 P</span></h2>
+    <div class="frage-box">
+      <p><code>MeetingRoom extends Room</code>:</p>
+      <ul>
+        <li><code>public final String subject</code></li>
+        <li>Konstruktor <code>MeetingRoom(int floor, String subject)</code>: <code>super(floor, 8)</code>, subject setzen.</li>
+        <li><code>@Override enter(Attendee a)</code>: Eintritt nur wenn
+          <code>a.getTicket().isVip() || "ALLACCESS".equals(a.getTicket().getName())</code>.<br>
+          Sonst <code>throw new NotAllowedException("Ticket nicht gültig oder nicht vorhanden", this);</code><br>
+          Bei Erfolg <code>super.enter(a);</code>.</li>
+      </ul>
+      <p style="color:var(--peach); font-size:0.85rem;">Stolperfalle: kein <code>name == "ALLACCESS"</code>! Strings vergleicht man mit <code>.equals(...)</code>.</p>
+    </div>
+    <textarea id="ta8" class="code-input">public class MeetingRoom extends Room {
+
+    // dein Code hier
+
+}</textarea>
+    <p><button id="btn8">Prüfen</button> <button class="secondary" id="reset8">Reset</button></p>
+    <div id="fb8" class="feedback"></div>
+
+    <!-- Aufgabe 9 -->
+    <h2 id="a9">Aufgabe 1.9 – ConferenceCenter <span class="points-pill">8 P</span></h2>
+    <div class="frage-box">
+      <p>Klasse <code>ConferenceCenter</code> mit:</p>
+      <ul>
+        <li><code>public final String name</code>, <code>public final ArrayList&lt;Room&gt; rooms</code>.</li>
+        <li><strong>Überladener Konstruktor</strong>:
+          <pre><code>public ConferenceCenter(String name) {
+    this(name, 4);   // ruft den anderen Konstruktor auf
+}</code></pre></li>
+        <li>Voll-Konstruktor: <code>ConferenceCenter(String name, int numberOfFloors)</code>:
+          name setzen, rooms initialisieren, in einer for-Schleife <code>i = 0..numberOfFloors-1</code>:
+          wenn <code>i == 2 || i == 4 || i == 6</code> → <code>rooms.add(new LectureHall(i))</code>,
+          sonst <code>rooms.add(new MeetingRoom(i, "Meetingraum"))</code>.</li>
+      </ul>
+      <p style="color:var(--peach); font-size:0.85rem;">Stolperfalle: keine Integer in die Raumliste einfügen, sondern <em>Raum-Objekte</em>.</p>
+    </div>
+    <textarea id="ta9" class="code-input">import java.util.ArrayList;
+
+public class ConferenceCenter {
+
+    // dein Code hier
+
+}</textarea>
+    <p><button id="btn9">Prüfen</button> <button class="secondary" id="reset9">Reset</button></p>
+    <div id="fb9" class="feedback"></div>
+
+    <!-- Aufgabe 10 -->
+    <h2 id="a10">Aufgabe 1.10 – ExamTask (main) <span class="points-pill">6 P</span></h2>
+    <div class="frage-box">
+      <p>main-Methode in <code>ExamTask</code>:</p>
+      <ul>
+        <li>Erzeuge <code>ConferenceCenter cc = new ConferenceCenter("DHBW")</code>.</li>
+        <li>Erzeuge <code>Professional dozent = new Professional("Steffen")</code>.</li>
+        <li>Erzeuge <code>Student lolli = new Student("Lolli", new Ticket("VIP", true))</code>.</li>
+        <li>Iteriere <code>for (Room r : cc.rooms)</code> und rufe <code>r.enter(dozent)</code> + <code>r.enter(lolli)</code> in einem
+          <code>try { ... } catch (NotAllowedException e) { System.out.println(e.getMessage()); }</code>.</li>
+      </ul>
+      <p style="color:var(--peach); font-size:0.85rem;">Stolperfalle: <code>cc.rooms.add(...)</code> ist falsch – wir wollen <code>r.enter(...)</code>.</p>
+    </div>
+    <textarea id="ta10" class="code-input">public class ExamTask {
+    public static void main(String[] args) {
+
+        // dein Code hier
+
+    }
+}</textarea>
+    <p><button id="btn10">Prüfen</button> <button class="secondary" id="reset10">Reset</button></p>
+    <div id="fb10" class="feedback"></div>
+
+    <p style="margin-top:2rem;">
+      <a href="../solutions/24-04-2026.html">→ Soll-Lösung anzeigen</a>
+    </p>
+
+  </main>
+
+  <aside class="test-nav">
+    <h3>Klausurmaterialien</h3>
+    <h3>Aufgabe 1</h3>
+    <div class="task-grid" id="taskgrid">
+      <a href="#a1">1</a>
+      <a href="#a2">2</a>
+      <a href="#a3">3</a>
+      <a href="#a4">4</a>
+      <a href="#a5">5</a>
+      <a href="#a6">6</a>
+      <a href="#a7">7</a>
+      <a href="#a8">8</a>
+      <a href="#a9">9</a>
+      <a href="#a10">10</a>
+    </div>
+    <p style="margin-top:1rem;"><a href="../solutions/24-04-2026.html">Soll-Lösung</a></p>
+  </aside>
+
+</div>
+
+<script src="../assets/js/check.js"></script>
+<script>
+// Per-task checks (separated via window.HELFT_CHECKS_<n>)
+const C = (id, checks) => {
+  // Use a closure: each button click re-binds and validates
+  document.getElementById('btn' + id).addEventListener('click', function () {
+    const ta = document.getElementById('ta' + id);
+    const fb = document.getElementById('fb' + id);
+    const code = ta.value;
+    const norm = code.replace(/\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').trim();
+    let earned = 0, total = 0, html = '';
+    let allOk = true;
+    for (const c of checks) {
+      total += c.points;
+      const ok = c.regex.test(norm);
+      if (ok) earned += c.points; else allOk = false;
+      html += (ok ? '✅' : '❌') + '  ' + c.label + ' <span class="points-pill">' + c.points + '</span>\n';
+    }
+    const pct = total ? earned / total : 0;
+    fb.className = 'feedback ' + (pct >= 0.9 ? 'ok' : pct >= 0.5 ? 'warn' : 'fail');
+    fb.innerHTML = '<div><strong>Punkte: ' + earned.toFixed(2) + ' / ' + total.toFixed(2) + '</strong></div>\n' + html;
+    // Mark grid
+    const a = document.querySelector('#taskgrid a[href="#a' + id + '"]');
+    if (a) {
+      a.classList.remove('done', 'partial', 'failed');
+      a.classList.add(pct >= 0.9 ? 'done' : pct >= 0.5 ? 'partial' : 'failed');
+    }
+  });
+  document.getElementById('reset' + id).addEventListener('click', function () {
+    const ta = document.getElementById('ta' + id);
+    const fb = document.getElementById('fb' + id);
+    ta.value = ta.defaultValue;
+    fb.textContent = ''; fb.className = 'feedback';
+  });
+};
+
+// 1 - Information
+C(1, [
+  { label: 'class Information vorhanden', regex: /class\s+Information/, points: 0.25 },
+  { label: 'Attribut stockwerk (String)', regex: /String\s+stockwerk/, points: 0.5 },
+  { label: 'Attribut raum (String)', regex: /String\s+raum/, points: 0.5 },
+  { label: 'Konstruktor mit beiden Parametern', regex: /Information\s*\(\s*String\s+\w+\s*,\s*String\s+\w+\s*\)/, points: 0.5 },
+  { label: 'isComplete prüft beide Attribute', regex: /isComplete\s*\(\s*\)\s*\{[^}]*stockwerk[^}]*!=\s*null[^}]*raum[^}]*!=\s*null/, points: 0.5 },
+  { label: 'else-Block mit return false', regex: /else\s*\{?\s*return\s+false/, points: 0.5 },
+]);
+
+// 2 - Ticket
+C(2, [
+  { label: 'class Ticket vorhanden', regex: /class\s+Ticket/, points: 0.25 },
+  { label: 'String name', regex: /String\s+name/, points: 0.25 },
+  { label: 'boolean isVip', regex: /boolean\s+isVip/, points: 0.5 },
+  { label: 'Konstruktor mit name + isVip', regex: /Ticket\s*\(\s*String\s+\w+\s*,\s*boolean\s+\w+\s*\)/, points: 0.5 },
+  { label: 'getName() / getter für name', regex: /\w+\s+getName\s*\(\s*\)/, points: 0.25 },
+  { label: 'isVip() Getter', regex: /\bisVip\s*\(\s*\)/, points: 0.25 },
+]);
+
+// 3 - Professional
+C(3, [
+  { label: 'class Professional implements Attendee', regex: /class\s+Professional\s+implements\s+Attendee/, points: 0.5 },
+  { label: 'final String name', regex: /final\s+String\s+name/, points: 0.5 },
+  { label: 'final Ticket ticket', regex: /final\s+Ticket\s+ticket/, points: 0.5 },
+  { label: 'Konstruktor nimmt NUR name', regex: /Professional\s*\(\s*String\s+\w+\s*\)/, points: 0.75 },
+  { label: 'Ticket selbst erzeugt mit new Ticket(...)', regex: /new\s+Ticket\s*\(/, points: 0.5 },
+  { label: 'ALLACCESS-Ticket', regex: /"ALLACCESS"/, points: 0.25 },
+]);
+
+// 4 - Student
+C(4, [
+  { label: 'class Student implements Attendee', regex: /class\s+Student\s+implements\s+Attendee/, points: 0.5 },
+  { label: 'String name', regex: /String\s+name/, points: 0.5 },
+  { label: 'Ticket ticket', regex: /Ticket\s+ticket/, points: 0.5 },
+  { label: 'Konstruktor mit name + ticket', regex: /Student\s*\(\s*String\s+\w+\s*,\s*Ticket\s+\w+\s*\)/, points: 1 },
+  { label: 'getTicket()', regex: /Ticket\s+getTicket\s*\(\s*\)/, points: 0.5 },
+]);
+
+// 5 - Room
+C(5, [
+  { label: 'abstract class Room implements Comparable<Room>', regex: /abstract\s+class\s+Room\s+implements\s+Comparable\s*<\s*Room\s*>/, points: 1 },
+  { label: 'static final ArrayList<Room> ROOMS', regex: /static\s+final\s+ArrayList\s*<\s*Room\s*>\s+ROOMS/, points: 1 },
+  { label: 'final int floor', regex: /final\s+int\s+floor/, points: 0.5 },
+  { label: 'final int maxAttendees', regex: /final\s+int\s+maxAttendees/, points: 0.5 },
+  { label: 'protected ArrayList<Attendee> attendees', regex: /protected\s+ArrayList\s*<\s*Attendee\s*>\s+attendees/, points: 0.75 },
+  { label: 'Konstruktor Room(int, int)', regex: /Room\s*\(\s*int\s+\w+\s*,\s*int\s+\w+\s*\)/, points: 0.5 },
+  { label: 'attendees in Konstruktor initialisiert', regex: /attendees\s*=\s*new\s+ArrayList/, points: 0.75 },
+  { label: 'ROOMS.add(this) im Konstruktor', regex: /ROOMS\.add\s*\(\s*this\s*\)/, points: 0.75 },
+  { label: 'isFree() mit attendees.size()', regex: /isFree[^}]*attendees\.size\s*\(\s*\)/, points: 1 },
+  { label: 'isFree return Vergleich mit maxAttendees', regex: /isFree[^}]*<\s*maxAttendees/, points: 0.5 },
+  { label: 'enter(Attendee) throws NotAllowedException', regex: /enter\s*\(\s*Attendee\s+\w+\s*\)\s*throws\s+NotAllowedException/, points: 0.75 },
+  { label: 'attendees.add(...) (Instanz, nicht statisch)', regex: /attendees\.add\s*\(/, points: 0.5 },
+  { label: 'throw new NotAllowedException("...", this)', regex: /throw\s+new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 1 },
+  { label: 'compareTo(Room ...) implementiert', regex: /int\s+compareTo\s*\(\s*Room\s+\w+\s*\)/, points: 0.5 },
+  { label: 'compareTo nutzt size() & gibt 1/-1/0 zurück', regex: /compareTo[\s\S]*size\s*\(\s*\)[\s\S]*return[\s\S]*-1/, points: 0.75 },
+]);
+
+// 6 - LectureHall
+C(6, [
+  { label: 'class LectureHall extends Room', regex: /class\s+LectureHall\s+extends\s+Room/, points: 0.5 },
+  { label: 'static final int MAX_20 = 20', regex: /static\s+final\s+int\s+MAX_20\s*=\s*20/, points: 0.5 },
+  { label: 'Professional speaker', regex: /Professional\s+speaker/, points: 0.5 },
+  { label: 'Konstruktor LectureHall(int floor)', regex: /LectureHall\s*\(\s*int\s+\w+\s*\)/, points: 0.5 },
+  { label: 'super(floor, MAX_20)', regex: /super\s*\(\s*\w+\s*,\s*MAX_20\s*\)/, points: 0.75 },
+  { label: 'isSpeakerPresent() mit null-Check', regex: /isSpeakerPresent[\s\S]*speaker\s*==\s*null/, points: 1 },
+  { label: 'enter(Attendee) override mit throws', regex: /enter\s*\(\s*Attendee\s+\w+\s*\)\s*throws\s+NotAllowedException/, points: 0.75 },
+  { label: 'instanceof Professional', regex: /instanceof\s+Professional/, points: 1 },
+  { label: 'super.enter(...) Aufruf', regex: /super\.enter\s*\(/, points: 1 },
+  { label: 'NotAllowedException mit Message + this', regex: /new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 0.25 },
+]);
+
+// 7 - BlockedRoom
+C(7, [
+  { label: 'class BlockedRoom extends Room', regex: /class\s+BlockedRoom\s+extends\s+Room/, points: 0.5 },
+  { label: 'Konstruktor mit super(floor, 0)', regex: /super\s*\(\s*\w+\s*,\s*0\s*\)/, points: 0.75 },
+  { label: 'enter wirft IMMER NotAllowedException', regex: /enter[\s\S]*throw\s+new\s+NotAllowedException/, points: 0.75 },
+  { label: 'Exception mit Message + this', regex: /new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 0.5 },
+]);
+
+// 8 - MeetingRoom
+C(8, [
+  { label: 'class MeetingRoom extends Room', regex: /class\s+MeetingRoom\s+extends\s+Room/, points: 0.5 },
+  { label: 'final String subject', regex: /final\s+String\s+subject/, points: 0.5 },
+  { label: 'Konstruktor MeetingRoom(int, String)', regex: /MeetingRoom\s*\(\s*int\s+\w+\s*,\s*String\s+\w+\s*\)/, points: 0.5 },
+  { label: 'super-Aufruf', regex: /super\s*\(/, points: 0.5 },
+  { label: 'getTicket().isVip()', regex: /getTicket\s*\(\s*\)\s*\.\s*isVip\s*\(\s*\)/, points: 0.75 },
+  { label: '"ALLACCESS".equals(...)', regex: /"ALLACCESS"\.equals\s*\(/, points: 1 },
+  { label: 'super.enter(...) Aufruf', regex: /super\.enter\s*\(/, points: 0.75 },
+  { label: 'Exception mit Message + this', regex: /new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 0.5 },
+]);
+
+// 9 - ConferenceCenter
+C(9, [
+  { label: 'class ConferenceCenter', regex: /class\s+ConferenceCenter/, points: 0.5 },
+  { label: 'final String name', regex: /final\s+String\s+name/, points: 0.5 },
+  { label: 'final ArrayList<Room> rooms', regex: /final\s+ArrayList\s*<\s*Room\s*>\s+rooms/, points: 0.5 },
+  { label: 'Überladener Konstruktor mit nur name', regex: /ConferenceCenter\s*\(\s*String\s+\w+\s*\)/, points: 1 },
+  { label: 'this(name, 4) Verkettung', regex: /this\s*\(\s*\w+\s*,\s*4\s*\)/, points: 1.5 },
+  { label: 'Voll-Konstruktor mit zwei Parametern', regex: /ConferenceCenter\s*\(\s*String\s+\w+\s*,\s*int\s+\w+\s*\)/, points: 0.75 },
+  { label: 'rooms = new ArrayList<>()', regex: /rooms\s*=\s*new\s+ArrayList/, points: 0.5 },
+  { label: 'for-Schleife über numberOfFloors', regex: /for\s*\(\s*int\s+\w+\s*=\s*0\s*;\s*\w+\s*<\s*\w+\s*;\s*\w+\s*\+\+\s*\)/, points: 0.75 },
+  { label: 'rooms.add(new LectureHall(...))', regex: /rooms\.add\s*\(\s*new\s+LectureHall/, points: 1 },
+  { label: 'rooms.add(new MeetingRoom(...))', regex: /rooms\.add\s*\(\s*new\s+MeetingRoom/, points: 1 },
+]);
+
+// 10 - ExamTask
+C(10, [
+  { label: 'main-Methode public static void main(String[] args)', regex: /public\s+static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s+\w+\s*\)/, points: 0.5 },
+  { label: 'new ConferenceCenter(...)', regex: /new\s+ConferenceCenter\s*\(/, points: 0.75 },
+  { label: 'new Professional(...)', regex: /new\s+Professional\s*\(/, points: 0.75 },
+  { label: 'new Student(...)', regex: /new\s+Student\s*\(/, points: 0.75 },
+  { label: 'new Ticket(...) (kein Integer-Konstruktor!)', regex: /new\s+Ticket\s*\(/, points: 0.75 },
+  { label: 'for-Each über cc.rooms', regex: /for\s*\(\s*Room\s+\w+\s*:\s*\w+\.rooms\s*\)/, points: 1 },
+  { label: 'r.enter(...) Aufruf (NICHT add!)', regex: /\.enter\s*\(/, points: 0.75 },
+  { label: 'try / catch (NotAllowedException)', regex: /try\s*\{[\s\S]*catch\s*\(\s*NotAllowedException/, points: 0.75 },
+]);
+</script>
+
+<footer>Helft Alina · Catppuccin Mocha</footer>
+</body>
+</html>

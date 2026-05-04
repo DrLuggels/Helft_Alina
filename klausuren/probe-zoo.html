@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probeklausur Zoo – Helft Alina</title>
+<link rel="stylesheet" href="../assets/css/catppuccin.css">
+</head>
+<body>
+
+<header class="dhbw-header">
+  <div class="dhbw-logo">DHBW · Helft Alina</div>
+  <nav class="dhbw-nav">
+    <a href="../index.html">Startseite</a>
+    <a href="../dashboard.html">Dashboard</a>
+    <a href="../kurse.html">Meine Kurse</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Allgemeines</h3>
+    <ul>
+      <li><a href="../index.html">Übersicht</a></li>
+      <li><a href="../defizite.html">Defizite</a></li>
+      <li><a href="24-04-2026.html">Klausur 24.04.2026</a></li>
+      <li><a href="probe-zoo.html" class="active">Probeklausur Zoo</a></li>
+      <li><a href="probe-library.html">Probeklausur Library</a></li>
+      <li><a href="../aufgaben/index.html">Übungen</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Probeklausur „Zoo"</h1>
+    <p style="color:var(--subtext0); font-size:0.9rem;">Gleiche Struktur wie 24.04.2026, andere Domäne. Empfohlen: erst Übungen 01–08 abschließen.</p>
+
+    <div class="frage-box">
+      <div class="frage-meta">Domäne</div>
+      <div class="frage-titel">Tier · Käfig · Zoo</div>
+      <p>Modell:</p>
+      <ul>
+        <li><strong>Animal</strong> (Interface) – <code>Diet getDiet()</code></li>
+        <li><strong>Diet</strong> – Klasse mit <code>type</code> (z.B. "MEAT", "PLANT") und <code>boolean isHerbivore</code></li>
+        <li><strong>Lion implements Animal</strong> – Konstruktor nur Name, Diet erzeugt sich selbst (<code>"MEAT", false</code>)</li>
+        <li><strong>Sheep implements Animal</strong> – Konstruktor Name + Diet</li>
+        <li><strong>Cage</strong> (abstract) – analog Room: floor, max, list, statisches CAGES, Comparable</li>
+        <li><strong>Aquarium extends Cage</strong> – mit <code>Animal keeper</code>, MAX 5</li>
+        <li><strong>Pen extends Cage</strong> – mit <code>String name</code>, Eintritt nur bei Herbivore oder MEAT-Diet "ALLACCESS"</li>
+        <li><strong>ClosedCage extends Cage</strong> – immer geschlossen</li>
+        <li><strong>Zoo</strong> – Name + Cages, überladene Konstruktoren, Floors 2/4/6 = Aquarium</li>
+        <li><strong>ZooMain</strong> – main</li>
+      </ul>
+      <p style="color:var(--peach);">Schreib alle Klassen in einen Editor und prüfe pro Aufgabe wie in der Original-Klausur.</p>
+    </div>
+
+    <h2 id="z1">Aufgabe 1 – Diet <span class="points-pill">2 P</span></h2>
+    <div class="frage-box">
+      <p>Klasse <code>Diet</code> mit <code>String type</code>, <code>boolean isHerbivore</code>,
+      Konstruktor mit beiden Parametern, Getter <code>getType()</code> und <code>isHerbivore()</code>.</p>
+    </div>
+    <textarea id="taZ1" class="code-input">public class Diet {
+    // dein Code
+}</textarea>
+    <p><button id="btnZ1">Prüfen</button> <button class="secondary" id="resetZ1">Reset</button></p>
+    <div id="fbZ1" class="feedback"></div>
+
+    <h2 id="z2">Aufgabe 2 – Lion <span class="points-pill">3 P</span></h2>
+    <div class="frage-box">
+      <p><code>Lion implements Animal</code> mit Name, intern erzeugter Diet (<code>"MEAT", false</code>),
+      Getter <code>getDiet()</code>. Konstruktor <strong>nur</strong> Name.</p>
+    </div>
+    <textarea id="taZ2" class="code-input">public class Lion implements Animal {
+    // dein Code
+}</textarea>
+    <p><button id="btnZ2">Prüfen</button> <button class="secondary" id="resetZ2">Reset</button></p>
+    <div id="fbZ2" class="feedback"></div>
+
+    <h2 id="z3">Aufgabe 3 – Cage (abstract) <span class="points-pill">9 P</span></h2>
+    <div class="frage-box">
+      <p>Wie <code>Room</code>: static <code>CAGES</code>, <code>floor</code>, <code>maxAnimals</code>,
+      <code>animals</code>, <code>isFree()</code>, <code>enter(Animal)</code> mit Exception, <code>compareTo</code>.</p>
+    </div>
+    <textarea id="taZ3" class="code-input">import java.util.ArrayList;
+
+public abstract class Cage implements Comparable&lt;Cage&gt; {
+    // dein Code
+}</textarea>
+    <p><button id="btnZ3">Prüfen</button> <button class="secondary" id="resetZ3">Reset</button></p>
+    <div id="fbZ3" class="feedback"></div>
+
+    <h2 id="z4">Aufgabe 4 – Aquarium <span class="points-pill">5 P</span></h2>
+    <div class="frage-box">
+      <p><code>Aquarium extends Cage</code>, MAX 5. Hat <code>Animal keeper</code>. <code>isKeeperPresent()</code>
+      mit null-Check. <code>enter</code>: wenn keeper schon da und neuer Animal ist Lion → Exception. Sonst super.enter.</p>
+    </div>
+    <textarea id="taZ4" class="code-input">public class Aquarium extends Cage {
+    // dein Code
+}</textarea>
+    <p><button id="btnZ4">Prüfen</button> <button class="secondary" id="resetZ4">Reset</button></p>
+    <div id="fbZ4" class="feedback"></div>
+
+    <h2 id="z5">Aufgabe 5 – Pen <span class="points-pill">4 P</span></h2>
+    <div class="frage-box">
+      <p><code>Pen extends Cage</code>. Eintritt nur wenn <code>diet.isHerbivore()</code>
+      oder <code>"ALLACCESS".equals(diet.getType())</code>.</p>
+    </div>
+    <textarea id="taZ5" class="code-input">public class Pen extends Cage {
+    // dein Code
+}</textarea>
+    <p><button id="btnZ5">Prüfen</button> <button class="secondary" id="resetZ5">Reset</button></p>
+    <div id="fbZ5" class="feedback"></div>
+
+    <h2 id="z6">Aufgabe 6 – Zoo <span class="points-pill">6 P</span></h2>
+    <div class="frage-box">
+      <p>Überladene Konstruktoren (<code>Zoo(String)</code> → <code>this(name, 4)</code>).
+      Voll-Konstruktor füllt <code>cages</code>: Floors 2/4/6 → Aquarium, sonst Pen.</p>
+    </div>
+    <textarea id="taZ6" class="code-input">import java.util.ArrayList;
+
+public class Zoo {
+    // dein Code
+}</textarea>
+    <p><button id="btnZ6">Prüfen</button> <button class="secondary" id="resetZ6">Reset</button></p>
+    <div id="fbZ6" class="feedback"></div>
+
+    <h2 id="z7">Aufgabe 7 – ZooMain <span class="points-pill">3 P</span></h2>
+    <div class="frage-box">
+      <p>main: Zoo erzeugen, Lion + Sheep erzeugen, for-Each über cages, enter mit try/catch.</p>
+    </div>
+    <textarea id="taZ7" class="code-input">public class ZooMain {
+    public static void main(String[] args) {
+        // dein Code
+    }
+}</textarea>
+    <p><button id="btnZ7">Prüfen</button> <button class="secondary" id="resetZ7">Reset</button></p>
+    <div id="fbZ7" class="feedback"></div>
+
+  </main>
+
+  <aside class="test-nav">
+    <h3>Aufgabe 1</h3>
+    <div class="task-grid">
+      <a href="#z1">1</a><a href="#z2">2</a><a href="#z3">3</a><a href="#z4">4</a><a href="#z5">5</a>
+      <a href="#z6">6</a><a href="#z7">7</a>
+    </div>
+  </aside>
+</div>
+
+<script src="../assets/js/check.js"></script>
+<script>
+function bind(id, checks) {
+  document.getElementById('btn' + id).addEventListener('click', () => {
+    const ta = document.getElementById('ta' + id);
+    const fb = document.getElementById('fb' + id);
+    const norm = ta.value.replace(/\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').trim();
+    let earned = 0, total = 0, html = '';
+    for (const c of checks) {
+      total += c.points;
+      const ok = c.regex.test(norm);
+      if (ok) earned += c.points;
+      html += (ok ? '✅' : '❌') + '  ' + c.label + ' <span class="points-pill">' + c.points + '</span>\n';
+    }
+    const pct = total ? earned / total : 0;
+    fb.className = 'feedback ' + (pct >= 0.9 ? 'ok' : pct >= 0.5 ? 'warn' : 'fail');
+    fb.innerHTML = '<div><strong>Punkte: ' + earned.toFixed(2) + ' / ' + total.toFixed(2) + '</strong></div>\n' + html;
+  });
+  document.getElementById('reset' + id).addEventListener('click', () => {
+    const ta = document.getElementById('ta' + id);
+    ta.value = ta.defaultValue;
+    const fb = document.getElementById('fb' + id);
+    fb.textContent = ''; fb.className = 'feedback';
+  });
+}
+
+bind('Z1', [
+  { label: 'class Diet', regex: /class\s+Diet/, points: 0.25 },
+  { label: 'String type', regex: /String\s+type/, points: 0.25 },
+  { label: 'boolean isHerbivore', regex: /boolean\s+isHerbivore/, points: 0.5 },
+  { label: 'Konstruktor mit type + isHerbivore', regex: /Diet\s*\(\s*String\s+\w+\s*,\s*boolean\s+\w+\s*\)/, points: 0.5 },
+  { label: 'getType()', regex: /String\s+getType\s*\(\s*\)/, points: 0.25 },
+  { label: 'isHerbivore()', regex: /boolean\s+isHerbivore\s*\(\s*\)/, points: 0.25 },
+]);
+
+bind('Z2', [
+  { label: 'class Lion implements Animal', regex: /class\s+Lion\s+implements\s+Animal/, points: 0.5 },
+  { label: 'final String name', regex: /final\s+String\s+name/, points: 0.5 },
+  { label: 'final Diet diet', regex: /final\s+Diet\s+diet/, points: 0.5 },
+  { label: 'Konstruktor NUR Name', regex: /Lion\s*\(\s*String\s+\w+\s*\)/, points: 0.75 },
+  { label: 'new Diet("MEAT", false)', regex: /new\s+Diet\s*\(\s*"MEAT"\s*,\s*false\s*\)/, points: 0.5 },
+  { label: 'getDiet() Override', regex: /Diet\s+getDiet\s*\(\s*\)/, points: 0.25 },
+]);
+
+bind('Z3', [
+  { label: 'abstract class Cage implements Comparable<Cage>', regex: /abstract\s+class\s+Cage\s+implements\s+Comparable\s*<\s*Cage\s*>/, points: 1 },
+  { label: 'static final ArrayList<Cage> CAGES', regex: /static\s+final\s+ArrayList\s*<\s*Cage\s*>\s+CAGES/, points: 1 },
+  { label: 'animals.size() in isFree', regex: /isFree[\s\S]*animals\.size\s*\(\s*\)/, points: 1 },
+  { label: 'else return false', regex: /else\s*\{?\s*return\s+false/, points: 0.5 },
+  { label: 'enter(Animal) throws NotAllowedException', regex: /enter\s*\(\s*Animal\s+\w+\s*\)\s*throws\s+NotAllowedException/, points: 0.75 },
+  { label: 'throw new NotAllowedException("...", this)', regex: /throw\s+new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 1 },
+  { label: 'CAGES.add(this)', regex: /CAGES\.add\s*\(\s*this\s*\)/, points: 0.75 },
+  { label: 'animals = new ArrayList<>()', regex: /animals\s*=\s*new\s+ArrayList/, points: 0.5 },
+  { label: 'compareTo(Cage)', regex: /int\s+compareTo\s*\(\s*Cage\s+\w+\s*\)/, points: 0.5 },
+  { label: 'compareTo Logik (return -1)', regex: /compareTo[\s\S]*return\s+-1/, points: 1 },
+]);
+
+bind('Z4', [
+  { label: 'class Aquarium extends Cage', regex: /class\s+Aquarium\s+extends\s+Cage/, points: 0.5 },
+  { label: 'super(floor, 5) oder MAX_5', regex: /super\s*\(\s*\w+\s*,\s*(?:5|MAX_5)\s*\)/, points: 0.75 },
+  { label: 'Animal keeper', regex: /Animal\s+keeper/, points: 0.5 },
+  { label: 'keeper == null Check', regex: /keeper\s*==\s*null/, points: 0.75 },
+  { label: 'instanceof Lion', regex: /instanceof\s+Lion/, points: 0.75 },
+  { label: 'super.enter(...)', regex: /super\.enter\s*\(/, points: 0.75 },
+  { label: 'Exception mit Message + this', regex: /new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 1 },
+]);
+
+bind('Z5', [
+  { label: 'class Pen extends Cage', regex: /class\s+Pen\s+extends\s+Cage/, points: 0.5 },
+  { label: 'getDiet().isHerbivore()', regex: /getDiet\s*\(\s*\)\s*\.\s*isHerbivore\s*\(\s*\)/, points: 0.75 },
+  { label: '"ALLACCESS".equals(...)', regex: /"ALLACCESS"\.equals\s*\(/, points: 1 },
+  { label: 'super.enter(...)', regex: /super\.enter\s*\(/, points: 0.75 },
+  { label: 'Exception mit Message + this', regex: /new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 1 },
+]);
+
+bind('Z6', [
+  { label: 'class Zoo', regex: /class\s+Zoo/, points: 0.5 },
+  { label: 'final ArrayList<Cage> cages', regex: /final\s+ArrayList\s*<\s*Cage\s*>\s+cages/, points: 0.5 },
+  { label: 'this(name, 4) Verkettung', regex: /this\s*\(\s*\w+\s*,\s*4\s*\)/, points: 1.5 },
+  { label: 'rooms.add(new Aquarium(...))', regex: /cages\.add\s*\(\s*new\s+Aquarium/, points: 1 },
+  { label: 'rooms.add(new Pen(...))', regex: /cages\.add\s*\(\s*new\s+Pen/, points: 1 },
+  { label: 'for-Schleife', regex: /for\s*\(\s*int\s+\w+\s*=\s*0/, points: 0.75 },
+  { label: 'i==2 || i==4 || i==6', regex: /i\s*==\s*2[\s\S]*i\s*==\s*4[\s\S]*i\s*==\s*6/, points: 0.75 },
+]);
+
+bind('Z7', [
+  { label: 'main signature', regex: /public\s+static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s+\w+\s*\)/, points: 0.5 },
+  { label: 'new Zoo(...)', regex: /new\s+Zoo\s*\(/, points: 0.5 },
+  { label: 'new Lion(...)', regex: /new\s+Lion\s*\(/, points: 0.5 },
+  { label: 'new Sheep(...) oder new Diet(...)', regex: /new\s+(Sheep|Diet)\s*\(/, points: 0.5 },
+  { label: 'for-each über cages', regex: /for\s*\(\s*Cage\s+\w+\s*:\s*\w+\.cages\s*\)/, points: 0.5 },
+  { label: '.enter(...)', regex: /\.enter\s*\(/, points: 0.25 },
+  { label: 'try / catch (NotAllowedException)', regex: /try\s*\{[\s\S]*catch\s*\(\s*NotAllowedException/, points: 0.25 },
+]);
+</script>
+
+<footer>Helft Alina · Catppuccin Mocha</footer>
+</body>
+</html>

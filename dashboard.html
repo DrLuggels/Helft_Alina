@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard – Helft Alina</title>
+<link rel="stylesheet" href="assets/css/catppuccin.css">
+</head>
+<body>
+
+<header class="dhbw-header">
+  <div class="dhbw-logo">DHBW · Helft Alina</div>
+  <nav class="dhbw-nav">
+    <a href="index.html">Startseite</a>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="kurse.html">Meine Kurse</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Allgemeines</h3>
+    <ul>
+      <li><a href="index.html">Übersicht</a></li>
+      <li><a href="defizite.html">Defizite</a></li>
+      <li><a href="klausuren/24-04-2026.html">Klausur 24.04.2026</a></li>
+      <li><a href="klausuren/probe-zoo.html">Probeklausur Zoo</a></li>
+      <li><a href="klausuren/probe-library.html">Probeklausur Library</a></li>
+      <li><a href="aufgaben/index.html">Übungen</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Dashboard</h1>
+    <p>Empfohlene Lernroute zur mündlichen Prüfung in 2 Wochen.</p>
+
+    <h2>Tagesplan (14 Tage)</h2>
+    <table>
+      <thead><tr><th>Tag</th><th>Fokus</th><th>Zeit</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><a href="defizite.html">Defizite lesen</a> + <a href="aufgaben/01-else-block.html">Übung 01</a> + <a href="aufgaben/02-comparable.html">02</a></td><td>1,5 h</td></tr>
+        <tr><td>2</td><td><a href="aufgaben/03-instanceof.html">Übung 03</a> + <a href="aufgaben/04-null-check.html">04</a></td><td>1 h</td></tr>
+        <tr><td>3</td><td><a href="aufgaben/05-konstruktor-this.html">Übung 05</a> + <a href="aufgaben/06-static-vs-instance.html">06</a></td><td>1 h</td></tr>
+        <tr><td>4</td><td><a href="aufgaben/07-exception-message.html">Übung 07</a> + <a href="aufgaben/08-super-enter.html">08</a></td><td>1 h</td></tr>
+        <tr><td>5</td><td><a href="klausuren/24-04-2026.html">Originalklausur</a> Aufgaben 1–5</td><td>2 h</td></tr>
+        <tr><td>6</td><td>Originalklausur Aufgaben 6–10</td><td>2 h</td></tr>
+        <tr><td>7</td><td><a href="solutions/24-04-2026.html">Soll-Lösung</a> Zeile für Zeile vergleichen</td><td>1,5 h</td></tr>
+        <tr><td>8</td><td>Mit Lukas / Leon: Originalklausur erklären</td><td>2 h</td></tr>
+        <tr><td>9</td><td><a href="klausuren/probe-zoo.html">Probeklausur Zoo</a></td><td>2,5 h</td></tr>
+        <tr><td>10</td><td>Zoo Review + Schwächen identifizieren</td><td>1 h</td></tr>
+        <tr><td>11</td><td><a href="klausuren/probe-library.html">Probeklausur Library</a></td><td>2,5 h</td></tr>
+        <tr><td>12</td><td>Theorie laut erklären: Vererbung, Interfaces, Datentypen, static/final</td><td>1,5 h</td></tr>
+        <tr><td>13</td><td>Mit Lukas / Leon: Theoriefragen drillen</td><td>2 h</td></tr>
+        <tr><td>14</td><td>Originalklausur in 90 Min unter Druck nochmal lösen</td><td>1,5 h</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Theorie-Fragen für mündliche Prüfung</h2>
+    <ol>
+      <li>Welche primitiven Datentypen gibt es in Java? (<code>byte, short, int, long, float, double, char, boolean</code>)</li>
+      <li>Was ist der Unterschied zwischen einem primitiven Datentyp und einem Objekt? Default-Wert?</li>
+      <li>Was ist eine Klasse? Was ein Objekt?</li>
+      <li>Was bedeutet <code>static</code>? Wann brauche ich <code>this</code>, wann den Klassennamen?</li>
+      <li>Was bedeutet <code>final</code>? bei Variable / Methode / Klasse?</li>
+      <li>Was ist Vererbung? Wann nutze ich <code>extends</code>?</li>
+      <li>Was ist ein Interface? Wann nutze ich <code>implements</code>?</li>
+      <li>Methodenüberladung vs. Methodenüberschreibung – Unterschied?</li>
+      <li>Konstruktor-Verkettung mit <code>this(...)</code> und <code>super(...)</code> – Reihenfolge?</li>
+      <li>Was machen <code>private</code>, <code>protected</code>, <code>public</code>?</li>
+      <li>Was ist eine Exception? Checked vs. Unchecked? <code>throws</code> vs. <code>throw</code>?</li>
+      <li><code>instanceof</code> + Casting – warum?</li>
+      <li>Wie vergleicht man Strings korrekt? Warum nicht <code>==</code>?</li>
+      <li>Was passiert bei <code>NullPointerException</code>? Wie verhindern?</li>
+      <li>Was ist <code>Comparable&lt;T&gt;</code>? Wozu <code>compareTo</code>?</li>
+    </ol>
+
+    <h2>Hinweis</h2>
+    <p style="color:var(--peach);">Wenn aus Java 2 Themen drankommen (Records, Streams, Packages), darfst du laut Steffen sagen „mache ich nicht" – die Frage ist dann ungültig.</p>
+  </main>
+
+  <aside class="test-nav"><h3>Klausurmaterialien</h3></aside>
+</div>
+
+<footer>Helft Alina · Catppuccin Mocha</footer>
+</body>
+</html>

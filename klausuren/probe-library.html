@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probeklausur Library – Helft Alina</title>
+<link rel="stylesheet" href="../assets/css/catppuccin.css">
+</head>
+<body>
+
+<header class="dhbw-header">
+  <div class="dhbw-logo">DHBW · Helft Alina</div>
+  <nav class="dhbw-nav">
+    <a href="../index.html">Startseite</a>
+    <a href="../dashboard.html">Dashboard</a>
+    <a href="../kurse.html">Meine Kurse</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Allgemeines</h3>
+    <ul>
+      <li><a href="../index.html">Übersicht</a></li>
+      <li><a href="../defizite.html">Defizite</a></li>
+      <li><a href="24-04-2026.html">Klausur 24.04.2026</a></li>
+      <li><a href="probe-zoo.html">Probeklausur Zoo</a></li>
+      <li><a href="probe-library.html" class="active">Probeklausur Library</a></li>
+      <li><a href="../aufgaben/index.html">Übungen</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Probeklausur „Library"</h1>
+    <p style="color:var(--subtext0); font-size:0.9rem;">Härter als Zoo. Genau gleiche Pattern, neue Vokabeln.</p>
+
+    <div class="frage-box">
+      <div class="frage-meta">Domäne</div>
+      <div class="frage-titel">Buch · Regal · Bibliothek</div>
+      <ul>
+        <li><strong>Borrower</strong> (Interface) – <code>Card getCard()</code></li>
+        <li><strong>Card</strong> – <code>String level</code> ("STD","PREMIUM","ALL"), <code>boolean active</code></li>
+        <li><strong>Professor implements Borrower</strong> – Konstruktor nur Name, Card "ALL"+true selbst erzeugt</li>
+        <li><strong>Pupil implements Borrower</strong> – Name + Card</li>
+        <li><strong>Shelf</strong> (abstract) – analog Room: floor (Etage), maxBooks, books, statisches SHELVES, Comparable</li>
+        <li><strong>RareSection extends Shelf</strong> – mit <code>Borrower curator</code>, MAX 10</li>
+        <li><strong>OpenShelf extends Shelf</strong> – Eintritt nur bei active Card oder level "ALL"</li>
+        <li><strong>SealedShelf extends Shelf</strong> – nie zugänglich</li>
+        <li><strong>Library</strong> – Name + Shelves, überladene Konstruktoren, Etagen 1/3/5 = RareSection</li>
+        <li><strong>LibraryMain</strong> – main</li>
+      </ul>
+    </div>
+
+    <h2 id="l1">Aufgabe 1 – Card <span class="points-pill">2 P</span></h2>
+    <div class="frage-box">
+      <p>Klasse <code>Card</code> mit <code>String level</code>, <code>boolean active</code>, Konstruktor + zwei Getter.</p>
+    </div>
+    <textarea id="taL1" class="code-input">public class Card {
+    // dein Code
+}</textarea>
+    <p><button id="btnL1">Prüfen</button> <button class="secondary" id="resetL1">Reset</button></p>
+    <div id="fbL1" class="feedback"></div>
+
+    <h2 id="l2">Aufgabe 2 – Professor <span class="points-pill">3 P</span></h2>
+    <div class="frage-box">
+      <p><code>Professor implements Borrower</code>. Konstruktor nur Name. Card intern erzeugt: <code>new Card("ALL", true)</code>.</p>
+    </div>
+    <textarea id="taL2" class="code-input">public class Professor implements Borrower {
+    // dein Code
+}</textarea>
+    <p><button id="btnL2">Prüfen</button> <button class="secondary" id="resetL2">Reset</button></p>
+    <div id="fbL2" class="feedback"></div>
+
+    <h2 id="l3">Aufgabe 3 – Shelf (abstract) <span class="points-pill">9 P</span></h2>
+    <div class="frage-box">
+      <p>Wie <code>Room</code>: <code>SHELVES</code> statisch, <code>floor</code>, <code>maxBooks</code>, <code>books</code>,
+      <code>isFree()</code>, <code>enter(Borrower) throws NotAllowedException</code>, <code>compareTo(Shelf)</code>.</p>
+    </div>
+    <textarea id="taL3" class="code-input">import java.util.ArrayList;
+
+public abstract class Shelf implements Comparable&lt;Shelf&gt; {
+    // dein Code
+}</textarea>
+    <p><button id="btnL3">Prüfen</button> <button class="secondary" id="resetL3">Reset</button></p>
+    <div id="fbL3" class="feedback"></div>
+
+    <h2 id="l4">Aufgabe 4 – RareSection <span class="points-pill">5 P</span></h2>
+    <div class="frage-box">
+      <p>MAX 10. <code>Borrower curator</code>. <code>isCuratorPresent()</code> mit null-Check.
+      <code>enter</code>: Wenn curator schon da und neuer Borrower instanceof Professor → Exception.
+      Sonst: wenn instanceof Professor → curator setzen. Schließlich super.enter.</p>
+    </div>
+    <textarea id="taL4" class="code-input">public class RareSection extends Shelf {
+    // dein Code
+}</textarea>
+    <p><button id="btnL4">Prüfen</button> <button class="secondary" id="resetL4">Reset</button></p>
+    <div id="fbL4" class="feedback"></div>
+
+    <h2 id="l5">Aufgabe 5 – OpenShelf <span class="points-pill">4 P</span></h2>
+    <div class="frage-box">
+      <p>Eintritt nur wenn <code>card.isActive()</code> <strong>oder</strong> <code>"ALL".equals(card.getLevel())</code>.</p>
+    </div>
+    <textarea id="taL5" class="code-input">public class OpenShelf extends Shelf {
+    // dein Code
+}</textarea>
+    <p><button id="btnL5">Prüfen</button> <button class="secondary" id="resetL5">Reset</button></p>
+    <div id="fbL5" class="feedback"></div>
+
+    <h2 id="l6">Aufgabe 6 – Library <span class="points-pill">6 P</span></h2>
+    <div class="frage-box">
+      <p>Überladene Konstruktoren (<code>Library(String)</code> → <code>this(name, 6)</code>).
+      Voll-Konstruktor: Etagen 1/3/5 → RareSection, sonst OpenShelf.</p>
+    </div>
+    <textarea id="taL6" class="code-input">import java.util.ArrayList;
+
+public class Library {
+    // dein Code
+}</textarea>
+    <p><button id="btnL6">Prüfen</button> <button class="secondary" id="resetL6">Reset</button></p>
+    <div id="fbL6" class="feedback"></div>
+
+    <h2 id="l7">Aufgabe 7 – LibraryMain <span class="points-pill">3 P</span></h2>
+    <div class="frage-box">
+      <p>main: Library erzeugen, Professor + Pupil erzeugen, for-Each über shelves, enter mit try/catch.</p>
+    </div>
+    <textarea id="taL7" class="code-input">public class LibraryMain {
+    public static void main(String[] args) {
+        // dein Code
+    }
+}</textarea>
+    <p><button id="btnL7">Prüfen</button> <button class="secondary" id="resetL7">Reset</button></p>
+    <div id="fbL7" class="feedback"></div>
+
+  </main>
+
+  <aside class="test-nav">
+    <h3>Aufgabe 1</h3>
+    <div class="task-grid">
+      <a href="#l1">1</a><a href="#l2">2</a><a href="#l3">3</a><a href="#l4">4</a><a href="#l5">5</a>
+      <a href="#l6">6</a><a href="#l7">7</a>
+    </div>
+  </aside>
+</div>
+
+<script src="../assets/js/check.js"></script>
+<script>
+function bind(id, checks) {
+  document.getElementById('btn' + id).addEventListener('click', () => {
+    const ta = document.getElementById('ta' + id);
+    const fb = document.getElementById('fb' + id);
+    const norm = ta.value.replace(/\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').trim();
+    let earned = 0, total = 0, html = '';
+    for (const c of checks) {
+      total += c.points;
+      const ok = c.regex.test(norm);
+      if (ok) earned += c.points;
+      html += (ok ? '✅' : '❌') + '  ' + c.label + ' <span class="points-pill">' + c.points + '</span>\n';
+    }
+    const pct = total ? earned / total : 0;
+    fb.className = 'feedback ' + (pct >= 0.9 ? 'ok' : pct >= 0.5 ? 'warn' : 'fail');
+    fb.innerHTML = '<div><strong>Punkte: ' + earned.toFixed(2) + ' / ' + total.toFixed(2) + '</strong></div>\n' + html;
+  });
+  document.getElementById('reset' + id).addEventListener('click', () => {
+    const ta = document.getElementById('ta' + id);
+    ta.value = ta.defaultValue;
+    const fb = document.getElementById('fb' + id);
+    fb.textContent = ''; fb.className = 'feedback';
+  });
+}
+
+bind('L1', [
+  { label: 'class Card', regex: /class\s+Card/, points: 0.25 },
+  { label: 'String level', regex: /String\s+level/, points: 0.25 },
+  { label: 'boolean active', regex: /boolean\s+active/, points: 0.5 },
+  { label: 'Konstruktor mit beiden Parametern', regex: /Card\s*\(\s*String\s+\w+\s*,\s*boolean\s+\w+\s*\)/, points: 0.5 },
+  { label: 'getLevel()', regex: /String\s+getLevel\s*\(\s*\)/, points: 0.25 },
+  { label: 'isActive()', regex: /boolean\s+isActive\s*\(\s*\)/, points: 0.25 },
+]);
+
+bind('L2', [
+  { label: 'class Professor implements Borrower', regex: /class\s+Professor\s+implements\s+Borrower/, points: 0.5 },
+  { label: 'final String name', regex: /final\s+String\s+name/, points: 0.5 },
+  { label: 'final Card card', regex: /final\s+Card\s+card/, points: 0.5 },
+  { label: 'Konstruktor NUR Name', regex: /Professor\s*\(\s*String\s+\w+\s*\)/, points: 0.75 },
+  { label: 'new Card("ALL", true)', regex: /new\s+Card\s*\(\s*"ALL"\s*,\s*true\s*\)/, points: 0.5 },
+  { label: 'getCard() Override', regex: /Card\s+getCard\s*\(\s*\)/, points: 0.25 },
+]);
+
+bind('L3', [
+  { label: 'abstract class Shelf implements Comparable<Shelf>', regex: /abstract\s+class\s+Shelf\s+implements\s+Comparable\s*<\s*Shelf\s*>/, points: 1 },
+  { label: 'static final ArrayList<Shelf> SHELVES', regex: /static\s+final\s+ArrayList\s*<\s*Shelf\s*>\s+SHELVES/, points: 1 },
+  { label: 'books.size() in isFree', regex: /isFree[\s\S]*books\.size\s*\(\s*\)/, points: 1 },
+  { label: 'else return false', regex: /else\s*\{?\s*return\s+false/, points: 0.5 },
+  { label: 'enter(Borrower) throws NotAllowedException', regex: /enter\s*\(\s*Borrower\s+\w+\s*\)\s*throws\s+NotAllowedException/, points: 0.75 },
+  { label: 'throw new NotAllowedException("...", this)', regex: /throw\s+new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 1 },
+  { label: 'SHELVES.add(this)', regex: /SHELVES\.add\s*\(\s*this\s*\)/, points: 0.75 },
+  { label: 'books = new ArrayList<>()', regex: /books\s*=\s*new\s+ArrayList/, points: 0.5 },
+  { label: 'compareTo(Shelf)', regex: /int\s+compareTo\s*\(\s*Shelf\s+\w+\s*\)/, points: 0.5 },
+  { label: 'compareTo Logik (return -1)', regex: /compareTo[\s\S]*return\s+-1/, points: 1 },
+]);
+
+bind('L4', [
+  { label: 'class RareSection extends Shelf', regex: /class\s+RareSection\s+extends\s+Shelf/, points: 0.5 },
+  { label: 'super(floor, 10) oder MAX_10', regex: /super\s*\(\s*\w+\s*,\s*(?:10|MAX_10)\s*\)/, points: 0.75 },
+  { label: 'Borrower curator', regex: /Borrower\s+curator/, points: 0.5 },
+  { label: 'curator == null Check', regex: /curator\s*==\s*null/, points: 0.75 },
+  { label: 'instanceof Professor', regex: /instanceof\s+Professor/, points: 0.75 },
+  { label: 'super.enter(...)', regex: /super\.enter\s*\(/, points: 0.75 },
+  { label: 'Exception mit Message + this', regex: /new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 1 },
+]);
+
+bind('L5', [
+  { label: 'class OpenShelf extends Shelf', regex: /class\s+OpenShelf\s+extends\s+Shelf/, points: 0.5 },
+  { label: 'getCard().isActive()', regex: /getCard\s*\(\s*\)\s*\.\s*isActive\s*\(\s*\)/, points: 0.75 },
+  { label: '"ALL".equals(...)', regex: /"ALL"\.equals\s*\(/, points: 1 },
+  { label: 'super.enter(...)', regex: /super\.enter\s*\(/, points: 0.75 },
+  { label: 'Exception mit Message + this', regex: /new\s+NotAllowedException\s*\([^)]*"[^"]*"[^)]*,\s*this/, points: 1 },
+]);
+
+bind('L6', [
+  { label: 'class Library', regex: /class\s+Library/, points: 0.5 },
+  { label: 'final ArrayList<Shelf> shelves', regex: /final\s+ArrayList\s*<\s*Shelf\s*>\s+shelves/, points: 0.5 },
+  { label: 'this(name, 6) Verkettung', regex: /this\s*\(\s*\w+\s*,\s*6\s*\)/, points: 1.5 },
+  { label: 'shelves.add(new RareSection(...))', regex: /shelves\.add\s*\(\s*new\s+RareSection/, points: 1 },
+  { label: 'shelves.add(new OpenShelf(...))', regex: /shelves\.add\s*\(\s*new\s+OpenShelf/, points: 1 },
+  { label: 'for-Schleife', regex: /for\s*\(\s*int\s+\w+\s*=\s*0/, points: 0.75 },
+  { label: 'i==1 || i==3 || i==5', regex: /i\s*==\s*1[\s\S]*i\s*==\s*3[\s\S]*i\s*==\s*5/, points: 0.75 },
+]);
+
+bind('L7', [
+  { label: 'main signature', regex: /public\s+static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s+\w+\s*\)/, points: 0.5 },
+  { label: 'new Library(...)', regex: /new\s+Library\s*\(/, points: 0.5 },
+  { label: 'new Professor(...)', regex: /new\s+Professor\s*\(/, points: 0.5 },
+  { label: 'new Pupil(...) oder new Card(...)', regex: /new\s+(Pupil|Card)\s*\(/, points: 0.5 },
+  { label: 'for-each über shelves', regex: /for\s*\(\s*Shelf\s+\w+\s*:\s*\w+\.shelves\s*\)/, points: 0.5 },
+  { label: '.enter(...)', regex: /\.enter\s*\(/, points: 0.25 },
+  { label: 'try / catch (NotAllowedException)', regex: /try\s*\{[\s\S]*catch\s*\(\s*NotAllowedException/, points: 0.25 },
+]);
+</script>
+
+<footer>Helft Alina · Catppuccin Mocha</footer>
+</body>
+</html>
