@@ -2,7 +2,7 @@
 
 Statische Lernplattform zur Vorbereitung auf die mündliche Nachprüfung in **Java OOP** an der DHBW Ravensburg. Auf Alinas konkrete Defizite aus der Klausureinsicht (04.05.2026) zugeschnitten.
 
-**Live:** [GitHub Pages – nach Aktivierung](https://luggels.github.io/Helft_Alina/)
+**Live:** https://drluggels.github.io/Helft_Alina/
 
 ## Was drin ist
 
